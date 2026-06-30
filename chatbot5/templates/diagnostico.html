@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diagnóstico</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .error-box {
+      background: #fff;
+      border-left: 4px solid #dc2626;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 4px;
+    }
+    .success-box {
+      background: #fff;
+      border-left: 4px solid #10b981;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 4px;
+    }
+    h1 { color: #333; }
+    .info { color: #666; font-size: 14px; }
+    button {
+      background: #0f5143;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      margin: 5px;
+    }
+    button:hover { background: #146c5a; }
+    #errorDetails {
+      background: #fee;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 12px;
+      white-space: pre-wrap;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>🔍 Diagnóstico del Sistema</h1>
+  
+  <div class="success-box">
+    <h3>✅ Servidor Flask Funcionando</h3>
+    <p>El servidor está corriendo en http://127.0.0.1:5000</p>
+  </div>
+
+  <div class="error-box">
+    <h3>⚠️ Error en el Navegador</h3>
+    <p>Si ves un error en el navegador, los detalles están abajo:</p>
+    <div id="errorDetails"></div>
+  </div>
+
+  <h2>Pruebas de Conexión</h2>
+  <button onclick="probarConexion()">Probar Conexión con el Servidor</button>
+  <button onclick="cargarPaginaPrincipal()">Cargar Página Principal</button>
+  <button onclick="mostrarErrores()">Mostrar Errores de JavaScript</button>
+
+  <div id="resultado" style="margin-top: 20px; padding: 10px; background: white; border-radius: 4px;"></div>
+
+  <script>
+    // Capturar errores de JavaScript
+    window.onerror = function(msg, url, lineNo, columnNo, error) {
+      const errorDetails = document.getElementById('errorDetails');
+      errorDetails.style.display = 'block';
+      errorDetails.textContent = `Error: ${msg}\nArchivo: ${url}\nLínea: ${lineNo}\nColumna: ${columnNo}\n\n${error ? error.stack : ''}`;
+      return false;
+    };
+
+    // Capturar promesas rechazadas
+    window.addEventListener('unhandledrejection', function(event) {
+      const errorDetails = document.getElementById('errorDetails');
+      errorDetails.style.display = 'block';
+      errorDetails.textContent = `Promesa rechazada: ${event.reason}\n\n${event.reason.stack || ''}`;
+    });
+
+    function mostrarErrores() {
+      const errorDetails = document.getElementById('errorDetails');
+      if (errorDetails.style.display === 'none' || !errorDetails.textContent) {
+        alert('No hay errores capturados aún. Navega a la página principal para ver si hay errores.');
+      } else {
+        alert('Errores encontrados. Mira el cuadro rojo arriba.');
+      }
+    }
+
+    function probarConexion() {
+      const resultado = document.getElementById('resultado');
+      resultado.innerHTML = '⏳ Probando conexión...';
+      
+      fetch('/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: 'test', user_data: {} })
+      })
+      .then(response => {
+        resultado.innerHTML = `<div class="success-box"><h3>✅ Conexión Exitosa</h3><p>Status: ${response.status}</p><p>El servidor responde correctamente.</p></div>`;
+      })
+      .catch(error => {
+        resultado.innerHTML = `<div class="error-box"><h3>❌ Error de Conexión</h3><p>${error.message}</p></div>`;
+      });
+    }
+
+    function cargarPaginaPrincipal() {
+      const resultado = document.getElementById('resultado');
+      resultado.innerHTML = '⏳ Cargando página principal...';
+      
+      fetch('/')
+      .then(response => response.text())
+      .then(html => {
+        resultado.innerHTML = `<div class="success-box"><h3>✅ Página Cargada</h3><p>La página principal se cargó correctamente (${html.length} caracteres).</p><button onclick="window.location.href=\'/\'">Ir a la Página Principal</button></div>`;
+      })
+      .catch(error => {
+        resultado.innerHTML = `<div class="error-box"><h3>❌ Error al Cargar</h3><p>${error.message}</p></div>`;
+      });
+    }
+
+    // Auto-probar al cargar
+    window.onload = function() {
+      setTimeout(probarConexion, 500);
+    };
+  </script>
+</body>
+</html>

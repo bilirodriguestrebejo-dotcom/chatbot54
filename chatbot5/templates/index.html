@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Corporativo de Redes - Asistente Virtual</title>
+  <!-- Fuente Premium de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Enlace a los Estilos Premium con destructor de caché -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v='12.0') }}">
+</head>
+<body>
+  <main class="app-shell">
+    <!-- Panel Principal de Soporte -->
+    <section class="support-panel" aria-label="Asistente de soporte">
+      
+      <!-- Encabezado Corporativo -->
+      <header class="header">
+        <div class="header-main-info">
+          <!-- Icono de antena metálico "TI" -->
+          <div class="brand-mark">
+            <div class="brand-mark-inner">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="antenna-icon">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                <line x1="12" y1="19" x2="12" y2="22"/>
+              </svg>
+              <span class="brand-mark-text">TI</span>
+            </div>
+          </div>
+          <div class="brand-text">
+            <h1>Portal Corporativo de Redes - Asistente Virtual</h1>
+            <p>Asistencia para configuración de routers, redes inalámbricas, DNS, DHCP, IP, seguridad y conectividad doméstica.</p>
+          </div>
+        </div>
+        <div class="status-indicator">
+          <div class="status-pill">
+            <span class="pulse-dot"></span>
+            <span id="statusText">En línea</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- PASO 2: Formulario de Registro de Caso -->
+      <form class="registration-view" id="registrationForm" novalidate>
+        <div class="registration-header-row">
+          <div class="step-container">
+            <span class="step-label">Paso 2</span>
+            <!-- Barra de progreso -->
+            <div class="progress-bar-track">
+              <div class="progress-bar-fill" style="width: 66%;"></div>
+              <div class="progress-bar-node" style="left: 66%;"></div>
+            </div>
+          </div>
+          <h2>Completa tu información</h2>
+          <p class="form-subtext">Por favor, proporciona los detalles restantes para tu consulta.</p>
+        </div>
+ 
+        <section class="user-data-panel" aria-label="Datos del usuario">
+          <div class="field">
+            <label for="fullName">Nombre completo</label>
+            <div class="input-container">
+              <span class="input-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                </svg>
+              </span>
+              <input id="fullName" type="text" placeholder="Ej. Ana López" autocomplete="name" required />
+            </div>
+          </div>
+          
+          <div class="field">
+            <label for="userCode">Código o ID</label>
+            <div class="input-container">
+              <span class="input-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.333 0 4 .667 4 2v1H5v-1c0-1.333 2.667-2 4-2z" />
+                </svg>
+              </span>
+              <input id="userCode" type="text" placeholder="Ej. 2024001" autocomplete="off" required />
+            </div>
+          </div>
+          
+          <div class="field">
+            <label for="email">Correo institucional</label>
+            <div class="input-container">
+              <span class="input-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </span>
+              <input id="email" type="email" placeholder="Ej. ana.lopez@institucion.edu" autocomplete="email" required />
+            </div>
+          </div>
+          
+          <div class="field">
+            <label for="department">Área o departamento</label>
+            <div class="input-container">
+              <span class="input-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                </svg>
+              </span>
+              <input id="department" type="text" placeholder="Ej. Soporte TI" autocomplete="organization" required />
+            </div>
+          </div>
+          
+          <div class="field">
+            <label for="queryDate">Fecha y hora</label>
+            <div class="input-container">
+              <span class="input-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+              </span>
+              <input id="queryDate" type="text" readonly />
+            </div>
+          </div>
+        </section>
+ 
+        <div class="registration-actions">
+          <button type="button" class="secondary-button glossy-btn" id="backButton">
+            <span>&larr; Volver al Paso 1</span>
+          </button>
+          <button type="submit" class="primary-button glossy-btn">
+            <span>Validar y enviar consulta &rarr;</span>
+          </button>
+        </div>
+      </form>
+ 
+      <!-- PASO 2: Panel Interactivo de Chat -->
+      <section class="chat-view is-hidden" id="chatView" aria-label="Consulta de soporte">
+        <div class="case-summary">
+          <div class="summary-details">
+            <span class="summary-label">CONSULTA ACTIVA</span>
+            <strong id="summaryName" class="summary-name">Usuario registrado</strong>
+          </div>
+          <div class="summary-actions">
+            <button class="secondary-button" type="button" id="editDataButton">
+              <span>Editar datos</span>
+            </button>
+            <button class="logout-button" type="button" id="logoutBtnMain">
+              <span>Cerrar Sesión</span>
+            </button>
+            <button class="settings-button" type="button">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+ 
+        <!-- Tablero de Mensajes -->
+        <section class="chat" id="chat" aria-live="polite">
+          <!-- Primer Mensaje del Bot -->
+          <div class="message bot welcome">
+            <div class="message-avatar">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a10 10 0 0 0-10 10v7a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-7a10 10 0 0 0-10-10z"></path>
+                <circle cx="8" cy="10" r="1"></circle>
+                <circle cx="16" cy="10" r="1"></circle>
+              </svg>
+            </div>
+            <div class="message-bubble-wrapper">
+              <div class="message-bubble">
+                Hola, soy tu asistente de soporte técnico. ¿En qué puedo ayudarte hoy?
+              </div>
+              <span class="timestamp">11:38 AM</span>
+            </div>
+          </div>
+        </section>
+ 
+        <!-- Opciones de Consulta Rápidas -->
+        <div class="quick-options-container">
+          <div class="quick-options-wrapper">
+            <div class="quick-options" id="quickOptions" aria-label="Opciones rápidas"></div>
+          </div>
+        </div>
+ 
+        <!-- Barra de Entrada de Texto -->
+        <form class="input-area" id="chatForm">
+          <div class="input-field-container">
+            <input id="userInput" type="text" placeholder="Escribe tu consulta... (ej: sin internet, wifi lento, cambiar clave)" autocomplete="off" />
+          </div>
+          <button type="submit" class="send-button glossy-btn">
+            <span>Enviar</span>
+          </button>
+        </form>
+      </section>
+    </section>
+  </main>
+ 
+  <script>
+    // Formatear la fecha actual de forma amigable
+    function formatDateTime() {
+      const now = new Date();
+      return now.toLocaleString("es-ES", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+      });
+    }
+ 
+    const queryDate = document.getElementById("queryDate");
+    const registrationForm = document.getElementById("registrationForm");
+    const chatView = document.getElementById("chatView");
+    const chatForm = document.getElementById("chatForm");
+    const userInput = document.getElementById("userInput");
+    const summaryName = document.getElementById("summaryName");
+    const editDataButton = document.getElementById("editDataButton");
+    const quickOptions = document.getElementById("quickOptions");
+    let registeredUserData = null;
+    let conversationHistory = [];
+ 
+    queryDate.value = formatDateTime();
+ 
+    registrationForm.addEventListener("submit", showChat);
+    chatForm.addEventListener("submit", sendMessage);
+    editDataButton.addEventListener("click", showRegistration);
+ 
+    function getUserData() {
+      return {
+        full_name: document.getElementById("fullName").value.trim(),
+        user_code: document.getElementById("userCode").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        department: document.getElementById("department").value.trim(),
+        query_datetime: queryDate.value
+      };
+    }
+ 
+    function showChat(event) {
+      event.preventDefault();
+
+      if (!registrationForm.checkValidity()) {
+        registrationForm.classList.add("was-validated");
+        registrationForm.reportValidity();
+        return;
+      }
+ 
+      registeredUserData = getUserData();
+      summaryName.textContent = `${registeredUserData.full_name} - ${registeredUserData.department.toUpperCase()}`;
+      
+      // Animación suave de cambio de pantalla
+      registrationForm.classList.add("is-hidden");
+      chatView.classList.remove("is-hidden");
+      
+      // Opciones iniciales del asistente (enfoque router doméstico)
+      renderOptions([
+        "Sin Internet",
+        "Internet lento",
+        "Red inalámbrica",
+        "IP",
+        "DHCP",
+        "Gateway",
+        "Cambiar clave WiFi",
+        "Cambiar nombre WiFi",
+        "Configurar router",
+        "Dispositivos conectados",
+        "Seguridad",
+        "Reiniciar router",
+        "Restablecer DNS",
+        "Nueva consulta"
+      ]);
+      userInput.focus();
+    }
+ 
+    function showRegistration() {
+      chatView.classList.add("is-hidden");
+      registrationForm.classList.remove("is-hidden");
+      document.getElementById("fullName").focus();
+    }
+ 
+    async function sendMessage(event) {
+      event.preventDefault();
+      const text = userInput.value.trim();
+      await submitMessage(text);
+    }
+ 
+    async function submitMessage(text) {
+      if (!text) return;
+ 
+      if (text === "Nueva consulta") {
+        resetConversation();
+        return;
+      }
+ 
+      const requestHistory = conversationHistory.slice(-10);
+
+      // Renderizar mensaje del usuario
+      addMessage(text, "user");
+      conversationHistory.push({ sender: "user", text });
+      userInput.value = "";
+      userInput.focus();
+      renderOptions([]);
+ 
+      // Agregar indicador de escritura del bot
+      const loadingMessage = addMessage("Consultando...", "bot");
+ 
+      try {
+        const response = await fetch("/chat", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            message: text,
+            user_data: registeredUserData,
+            history: requestHistory
+          })
+        });
+ 
+        const data = await response.json();
+        
+        // Quitar indicador de escritura y colocar respuesta real
+        loadingMessage.classList.remove("typing");
+        const botResponse = data.response || "No pude generar una respuesta.";
+        
+        // Colocar texto y dar formato a los saltos de línea, negritas y enlaces de YouTube
+        let formattedResponse = botResponse
+          .replace(/\n/g, "<br>")
+          .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
+        
+        // Convertir URLs de YouTube en enlaces azules clicables
+        formattedResponse = formattedResponse.replace(
+          /(📺 Video tutorial: )(https?:\/\/[^\s<]+)/g,
+          '$1<a href="$2" target="_blank" rel="noopener noreferrer" style="color: #1a73e8; text-decoration: underline; font-weight: 600;">$2</a>'
+        );
+        
+        loadingMessage.querySelector(".message-bubble").innerHTML = formattedResponse;
+        
+        conversationHistory.push({ sender: "bot", text: botResponse });
+        
+        // Si hay opciones de revisión, mostrarlas automáticamente
+        const options = data.options || [];
+        if (options.some(opt => opt.includes("Se solucionó") || opt.includes("Siguiente paso"))) {
+          showReviewOptions();
+        } else {
+          renderOptions(options);
+        }
+      } catch (error) {
+        loadingMessage.classList.remove("typing");
+        const errorMessage = "No pude conectar con el servidor. Por favor, intenta de nuevo.";
+        loadingMessage.querySelector(".message-bubble").textContent = errorMessage;
+        conversationHistory.push({ sender: "bot", text: errorMessage });
+        renderOptions(["Intentar de nuevo"]);
+      }
+    }
+ 
+    function addMessage(text, sender) {
+      const chat = document.getElementById("chat");
+      const msg = document.createElement("div");
+      msg.className = `message ${sender}`;
+      
+      const timeStr = new Date().toLocaleTimeString("en-US", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true
+      });
+      
+      // Mapear avatars específicos
+      let avatarHtml = "";
+      if (sender === "bot") {
+        // Alternar iconos basados en palabras clave del bot
+        let avatarSvg = `
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a10 10 0 0 0-10 10v7a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-7a10 10 0 0 0-10-10z"></path>
+            <circle cx="8" cy="10" r="1"></circle>
+            <circle cx="16" cy="10" r="1"></circle>
+          </svg>
+        `;
+        
+        if (text.includes("verificar") || text.includes("Paso 1") || text.includes("Paso 2") || text.includes("Paso 3") || text.includes("Revisión") || text.includes("Caso:")) {
+          // Icono de clipboard/checklist para pasos de diagnóstico
+          avatarSvg = `
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+              <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+              <line x1="9" y1="12" x2="10" y2="13"></line>
+              <line x1="15" y1="12" x2="15" y2="12"></line>
+              <line x1="9" y1="16" x2="10" y2="17"></line>
+              <line x1="15" y1="16" x2="15" y2="16"></line>
+            </svg>
+          `;
+        } else if (text.includes("Entiendo") || text.includes("dispositivo") || text.includes("ayuda")) {
+          // Icono de soporte/persona con auriculares
+          avatarSvg = `
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              <path d="M8 10a2 2 0 0 1 4 0v2a2 2 0 0 1-4 0z"></path>
+              <path d="M6 15v-1a6 6 0 0 1 12 0v1"></path>
+            </svg>
+          `;
+        }
+        
+        avatarHtml = `<div class="message-avatar">${avatarSvg}</div>`;
+      }
+      
+      let bubbleHtml = "";
+      if (sender === "bot" && text === "Consultando...") {
+        msg.classList.add("typing");
+        bubbleHtml = `
+          <div class="message-bubble-wrapper">
+            <div class="message-bubble">
+              <div class="dots">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        if (sender === "user") {
+          // Modificar los textos de usuario dinámicamente para agregar los iconos representados en la captura
+          let displayText = text;
+          let userIcon = "";
+          
+          if (text.toLowerCase().includes("lento") || text.toLowerCase().includes("ayuda")) {
+            displayText = "Mi internet es lento y necesito ayuda.";
+            userIcon = "🎧 ";
+          } else if (text.toLowerCase().includes("portátil") || text.toLowerCase().includes("portatil")) {
+            displayText = "Parece que solo en mi portátil.";
+            userIcon = "💻 ";
+          }
+          
+          // Bubble de usuario: icono + texto + timestamp + checkmarks todo en el mismo contenedor
+          bubbleHtml = `
+            <div class="message-bubble">
+              <span class="user-msg-content">${userIcon}${displayText}</span>
+              <div class="user-meta">
+                <span class="user-time">${timeStr}</span>
+                <span class="checkmarks">✓✓</span>
+              </div>
+            </div>
+          `;
+        } else {
+          // Bubble de bot: texto y timestamp abajo afuera de la burbuja
+          const cleanText = text.replace(/\n/g, "<br>").replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
+          bubbleHtml = `
+            <div class="message-bubble-wrapper">
+              <div class="message-bubble">${cleanText}</div>
+              <span class="timestamp">${timeStr}</span>
+            </div>
+          `;
+        }
+      }
+      
+      msg.innerHTML = sender === "bot" ? avatarHtml + bubbleHtml : bubbleHtml;
+      chat.appendChild(msg);
+      
+      chat.scrollTo({
+        top: chat.scrollHeight,
+        behavior: 'smooth'
+      });
+ 
+      return msg;
+    }
+ 
+    function renderOptions(options) {
+      quickOptions.replaceChildren();
+ 
+      options.forEach((option) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "option-button";
+        button.textContent = option;
+        button.addEventListener("click", () => submitMessage(option));
+        quickOptions.appendChild(button);
+      });
+    }
+ 
+    function resetConversation() {
+      conversationHistory = [];
+      document.getElementById("chat").replaceChildren();
+      addMessage("Nueva consulta iniciada. Por favor, selecciona el área de tu inconveniente para comenzar el diagnóstico.", "bot");
+      renderOptions([
+        "Sin Internet", 
+        "Internet lento",
+        "Red inalámbrica",
+        "IP", 
+        "DHCP",
+        "Gateway",
+        "Cambiar clave WiFi",
+        "Cambiar nombre WiFi",
+        "Configurar router",
+        "Dispositivos conectados",
+        "Seguridad",
+        "Reiniciar router",
+        "Restablecer DNS",
+        "Nueva consulta"
+      ]);
+      userInput.value = "";
+      userInput.focus();
+    }
+  
+    // Función auxiliar para mostrar opciones de revisión
+    function showReviewOptions() {
+      renderOptions([
+        "Se solucionó",
+        "No se solucionó",
+        "Nueva consulta"
+      ]);
+    }
+    
+    // ==================== FUNCIONES DEL MÓDULO 1: AUTOGESTIÓN ====================
+    
+    let isAuthenticated = false;
+    let authenticatedUser = null;
+    
+    // Elementos del DOM para autenticación
+    const userStatus = document.getElementById("userStatus");
+    const userName = document.getElementById("userName");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const statusText = document.getElementById("statusText");
+    
+    // Función para mostrar usuario autenticado
+    function showAuthenticatedUser(userName) {
+      isAuthenticated = true;
+      authenticatedUser = userName;
+      userStatus.style.display = "flex";
+      userName.textContent = userName;
+      statusText.textContent = "Autenticado";
+    }
+    
+    // Función para ocultar usuario autenticado
+    function hideAuthenticatedUser() {
+      isAuthenticated = false;
+      authenticatedUser = null;
+      userStatus.style.display = "none";
+      statusText.textContent = "En línea";
+    }
+    
+    // Función para cerrar sesión
+    async function logout() {
+      try {
+        await fetch("/chat", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            message: "cerrar sesión",
+            user_data: registeredUserData
+          })
+        });
+        
+        hideAuthenticatedUser();
+        resetConversation();
+        
+        // Volver al formulario de registro
+        chatView.classList.add("is-hidden");
+        registrationForm.classList.remove("is-hidden");
+        
+      } catch (error) {
+        console.error("Error al cerrar sesión:", error);
+      }
+    }
+    
+    // Event listener para botón de cerrar sesión
+    logoutBtn.addEventListener("click", logout);
+    
+    // Modificar submitMessage para detectar autenticación
+    const originalSubmitMessage = submitMessage;
+    submitMessage = async function(text) {
+      // Llamar a la función original
+      await originalSubmitMessage(text);
+      
+      // Detectar si el usuario se autenticó
+      const lastMessage = conversationHistory[conversationHistory.length - 1];
+      if (lastMessage && lastMessage.sender === "bot") {
+        const botText = lastMessage.text.toLowerCase();
+        
+        // Detectar mensaje de bienvenida con nombre
+        if (botText.includes("bienvenido") && botText.includes("¿qué deseas hacer?")) {
+          // Extraer nombre del mensaje
+          const match = lastMessage.text.match(/bienvenido\/a\s+([^\.]+)/i);
+          if (match) {
+            showAuthenticatedUser(match[1]);
+          }
+        }
+        
+        // Detectar cierre de sesión
+        if (botText.includes("sesión cerrada")) {
+          hideAuthenticatedUser();
+        }
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+Flask>=3.0,<4.0
+waitress>=3.0,<4.0
+gunicorn>=22.0,<24.0
+requests>=2.31,<3.0
+python-dotenv>=1.0,<2.0
+
+# Módulo 1: Autogestión (Base de datos SQLite - incluido en Python)
+# Para producción, considerar:
+# psycopg2-binary>=2.9.0  # PostgreSQL
+# redis>=5.0.0  # Cache y sesiones
+# sqlalchemy>=2.0.0  # ORM (opcional)
